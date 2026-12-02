@@ -1,4 +1,275 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/space-grotesk';
+@import '@fontsource-variable/jetbrains-mono';
+
+
+/* spalvos */
+@theme{
+  /* ink */
+  --color-ink-975: #05060C;
+  --color-ink-950: #07080F;
+  --color-ink-900: #0A0C1A;
+  --color-ink-850: #0E1020;
+  --color-ink-800: #121527;
+  --color-ink-700: #1A1E36;
+  --color-ink-600: #262B4A;
+  --color-ink-400: #4D5478;
+  --color-ink-300: #7E85A8;
+  --color-ink-200: #C7CBE4;
+  --color-ink-50: #F2F4FF;
+
+  --color-white: #FFFFFF;
+
+  --color-lime-300: #D6FF75;
+  --color-lime-400: #C4FF3D;
+  --color-lime-600: #9BCC1F;
+
+  --color-cyan-400: #3DE8FF;
+  
+  --color-pink-400: #FF3D9A;
+
+  --color-red-400: #FF4D6A;
+
+  --color-amber-400: #FFB547;
+}
+
+
+
+/* semantiniai tokenai */
+@theme{
+  /* fonas */
+  --color-canvas: var(--color-ink-950);
+  --color-surface: color-mix(in oklab, var(--color-white) 4%, transparent);
+  --color-surface-raised: var(--color-ink-850);
+  --color-board: var(--color-ink-900);
+  --color-tile: var(--color-ink-800);
+  --color-tile-hover: var(--color-ink-700);
+  --color-overlay: color-mix(in oklab, var(--color-ink-975) 78%, transparent);
+  --color-hover: color-mix(in oklab, var(--color-white) 8%, transparent);
+
+  /* rėmeliai */
+  --color-line-subtle: color-mix(in oklab, var(--color-white) 8%, transparent);
+  --color-line-strong: color-mix(in oklab, var(--color-white) 18%, transparent);
+  --color-line-focus: var(--color-lime-400);
+  --color-line-error: var(--color-red-400);
+
+  /* tekstas */
+  --color-text-primary: var(--color-ink-50);
+  --color-text-secondary: var(--color-ink-200);
+  --color-text-muted: var(--color-ink-300);
+  --color-text-disabled: var(--color-ink-400);
+  --color-text-on-accent: var(--color-ink-950);
+
+  /* akcentai */
+  --color-accent-primary: var(--color-lime-400);
+  --color-accent-primary-hover: var(--color-lime-300);
+  --color-accent-primary-pressed: var(--color-lime-600);
+  --color-accent-primary-subtle: color-mix(in oklab, var(--color-lime-400) 12%, transparent);
+  --color-accent-primary-ring: color-mix(in oklab, var(--color-lime-400) 35%, transparent);
+  --color-accent-secondary: var(--color-cyan-400);
+  --color-accent-secondary-subtle: color-mix(in oklab, var(--color-cyan-400) 12%, transparent);
+  --color-accent-tertiary: var(--color-pink-400);
+  --color-accent-tertiary-subtle: color-mix(in oklab, var(--color-pink-400) 12%, transparent);
+
+  /* grįžtamasis ryšys */
+  --color-feedback-success: var(--color-lime-400);
+  --color-feedback-error: var(--color-red-400);
+  --color-feedback-error-subtle: color-mix(in oklab, var(--color-red-400) 12%, transparent);
+  --color-feedback-warning: var(--color-amber-400);
+  --color-feedback-warning-subtle: color-mix(in oklab, var(--color-amber-400) 12%, transparent);
+
+  /* žaidimas */
+  --color-game-target: var(--color-lime-400);
+  --color-game-hit: var(--color-cyan-400);
+  --color-game-miss: var(--color-pink-400);
+}
+
+/* fontai */
+@theme{
+  --font-sans: 'Space Grotesk Variable', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', monospace;
+}
+
+/* tipografija */
+@theme{
+  /* display */
+  --text-display-hero: 128px;
+  --text-display-hero--line-height: 116px;
+  --text-display-hero--letter-spacing: -0.04em;
+  --text-display-hero--font-weight: 700;
+
+  --text-display-countdown: 280px;
+  --text-display-countdown--line-height: 280px;
+  --text-display-countdown--letter-spacing: -0.06em;
+  --text-display-countdown--font-weight: 800;
+
+  --text-display-score: 96px;
+  --text-display-score--line-height: 96px;
+  --text-display-score--letter-spacing: -0.04em;
+  --text-display-score--font-weight: 800;
+
+  /* heading */
+  --text-h1: 56px;
+  --text-h1--line-height: 64px;
+  --text-h1--letter-spacing: -0.02em;
+  --text-h1--font-weight: 700;
+
+  --text-h2: 40px;
+  --text-h2--line-height: 48px;
+  --text-h2--letter-spacing: -0.01em;
+  --text-h2--font-weight: 700;
+
+  --text-h3: 28px;
+  --text-h3--line-height: 36px;
+  --text-h3--letter-spacing: -0.01em;
+  --text-h3--font-weight: 700;
+
+  --text-h4: 22px;
+  --text-h4--line-height: 30px;
+  --text-h4--letter-spacing: 0em;
+  --text-h4--font-weight: 500;
+
+  /* brand · UPPER */
+  --text-wordmark: 26px;
+  --text-wordmark--line-height: 30px;
+  --text-wordmark--letter-spacing: 0.12em;
+  --text-wordmark--font-weight: 700;
+
+  --text-wordmark-l: 44px;
+  --text-wordmark-l--line-height: 51px;
+  --text-wordmark-l--letter-spacing: 0.12em;
+  --text-wordmark-l--font-weight: 700;
+
+  /* body */
+  --text-body-l: 20px;
+  --text-body-l--line-height: 30px;
+  --text-body-l--letter-spacing: 0em;
+  --text-body-l--font-weight: 400;
+
+  --text-body-m: 18px;
+  --text-body-m--line-height: 27px;
+  --text-body-m--letter-spacing: 0em;
+  --text-body-m--font-weight: 400;
+
+  --text-body-s: 15px;
+  --text-body-s--line-height: 22px;
+  --text-body-s--letter-spacing: 0em;
+  --text-body-s--font-weight: 400;
+
+  /* label */
+  --text-eyebrow: 13px;
+  --text-eyebrow--line-height: 16px;
+  --text-eyebrow--letter-spacing: 0.24em;
+  --text-eyebrow--font-weight: 500;
+
+  --text-button-l: 18px;
+  --text-button-l--line-height: 24px;
+  --text-button-l--letter-spacing: 0em;
+  --text-button-l--font-weight: 700;
+
+  --text-button-m: 16px;
+  --text-button-m--line-height: 20px;
+  --text-button-m--letter-spacing: 0em;
+  --text-button-m--font-weight: 500;
+
+  --text-input: 14px;
+  --text-input--line-height: 20px;
+  --text-input--letter-spacing: 0em;
+  --text-input--font-weight: 500;
+
+  /* mono · JetBrains Mono */
+  --text-mono-xl: 64px;
+  --text-mono-xl--line-height: 64px;
+  --text-mono-xl--letter-spacing: -0.04em;
+  --text-mono-xl--font-weight: 800;
+
+  --text-mono-l: 40px;
+  --text-mono-l--line-height: 44px;
+  --text-mono-l--letter-spacing: -0.03em;
+  --text-mono-l--font-weight: 700;
+
+  --text-mono-m: 20px;
+  --text-mono-m--line-height: 28px;
+  --text-mono-m--letter-spacing: -0.01em;
+  --text-mono-m--font-weight: 700;
+
+  --text-mono-s: 17px;
+  --text-mono-s--line-height: 24px;
+  --text-mono-s--letter-spacing: 0em;
+  --text-mono-s--font-weight: 500;
+
+  --text-mono-xs: 13px;
+  --text-mono-xs--line-height: 16px;
+  --text-mono-xs--letter-spacing: 0em;
+  --text-mono-xs--font-weight: 600;
+
+  --text-mono-caption: 14px;
+  --text-mono-caption--line-height: 20px;
+  --text-mono-caption--letter-spacing: 0.2em;
+  --text-mono-caption--font-weight: 500;
+}
+
+/* tarpai */
+@theme{
+  --spacing-space-2: 2px;
+  --spacing-space-4: 4px;
+  --spacing-space-6: 6px;
+  --spacing-space-8: 8px;
+  --spacing-space-12: 12px;
+  --spacing-space-16: 16px;
+  --spacing-space-20: 20px;
+  --spacing-space-24: 24px;
+  --spacing-space-28: 28px;
+  --spacing-space-32: 32px;
+  --spacing-space-40: 40px;
+  --spacing-space-48: 48px;
+  --spacing-space-64: 64px;
+  --spacing-space-72: 72px;
+  --spacing-space-96: 96px;
+}
+
+/* rouding */
+@theme{
+  --radius-sm: 4px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+  --radius-3xl: 28px;
+  --radius-full: calc(infinity * 1px);
+}
+
+/* efektai */
+@theme {
+  --shadow-glow-target:
+    0 0 0 3px color-mix(in oklab, var(--color-game-target) 25%, transparent),
+    0 0 36px 8px color-mix(in oklab, var(--color-game-target) 55%, transparent);
+  --shadow-glow-lime:
+    0 0 24px 0 color-mix(in oklab, var(--color-lime-400) 45%, transparent);
+  --shadow-glow-cyan:
+    0 0 12px 0 color-mix(in oklab, var(--color-cyan-400) 50%, transparent);
+  --shadow-glow-miss:
+    0 0 0 3px color-mix(in oklab, var(--color-pink-400) 25%, transparent),
+    0 0 36px 8px color-mix(in oklab, var(--color-pink-400) 55%, transparent);
+  --shadow-glow-hit:
+    0 0 0 3px color-mix(in oklab, var(--color-game-hit) 25%, transparent),
+    0 0 28px 6px color-mix(in oklab, var(--color-game-hit) 45%, transparent);
+
+  --shadow-elevation-board:
+    0 40px 120px 0 color-mix(in oklab, var(--color-black) 60%, transparent),
+    inset 0 1px 0 0 color-mix(in oklab, var(--color-white) 6%, transparent);
+  --shadow-elevation-modal:
+    0 32px 96px 0 color-mix(in oklab, var(--color-black) 70%, transparent),
+    inset 0 1px 0 0 color-mix(in oklab, var(--color-white) 8%, transparent);
+  --shadow-elevation-toast:
+    0 16px 48px 0 color-mix(in oklab, var(--color-black) 50%, transparent);
+
+  --shadow-focus-ring:
+    0 0 0 4px color-mix(in oklab, var(--color-accent-primary) 16%, transparent);
+
+  --blur-backdrop: 16px;
+}
+
 
 .Cell{
   width: 50px;

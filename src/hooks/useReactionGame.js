@@ -47,18 +47,22 @@ export function useReactionGame(){
         }
     }
 
-    function handleCellClick(){
-        setHits(hits+1)
-        let currentHit = performance.now() - lastHit
-        let newList = [...hitList, currentHit]
-        if (best > currentHit) setBest(currentHit)
-        setHitList(newList)
-        setLastHit(performance.now())
-        setAverage(newList.reduce((a,b) => a + b, 0)/newList.length)
-        if(hits + 1>=TARGET){
-            handleStart()
-        } else{
-            setActive(randomCell())
+    function handleCellClick({isActive}){
+        if (isActive){
+            setHits(hits+1)
+            let currentHit = performance.now() - lastHit
+            let newList = [...hitList, currentHit]
+            if (best > currentHit) setBest(currentHit)
+            setHitList(newList)
+            setLastHit(performance.now())
+            setAverage(newList.reduce((a,b) => a + b, 0)/newList.length)
+            if(hits + 1>=TARGET){
+                handleStart()
+            } else{
+                setActive(randomCell())
+            }
+        } else {
+            
         }
     }
 

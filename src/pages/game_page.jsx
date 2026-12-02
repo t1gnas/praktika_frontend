@@ -11,9 +11,9 @@ export default function Game() {
     return (
         <>
         <GameLayout
-            left={<InfoBoard level={1} title='Kaip Zaisti' text='Spausk šviečiantį langelį kuo greičiau. Po 10 paspaudimų apskaičiuosime tavo vidutinį reakcijos laiką.'></InfoBoard>}
+            right={<InfoBoard level={1} title='Kaip Zaisti' text='Spausk šviečiantį langelį kuo greičiau. Po 10 paspaudimų apskaičiuosime tavo vidutinį reakcijos laiką.'></InfoBoard>}
             center={<GridMap active={game.active} board={game.board} size={SIZE} handleCellClick={game.handleCellClick}></GridMap>}
-            right={<StatBlock time={game.time} hits={game.hits} bestDisplay={bestDisplay} average={game.average} playing={game.playing} handleStart={game.handleStart}></StatBlock>}></GameLayout>
+            left={<StatBlock time={game.time} hits={game.hits} bestDisplay={bestDisplay} average={game.average} playing={game.playing} handleStart={game.handleStart}></StatBlock>}></GameLayout>
         </>
     );
 }

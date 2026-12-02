@@ -1,5 +1,12 @@
-export function Cell({value, onClick, active}){
+const variants = {
+    idle: 'bg-tile hover:bg-tile-hover',
+    target: 'bg-game-target',
+    hit: 'bg-game-hit',
+    miss: 'bg-game-miss',
+}
+
+export function Cell({state = 'idle', value, onClick, active}){
     return (
-        <button className={active ? 'Cell active' : 'Cell'} onClick={onClick} disabled={!active}>{value}</button>
+        <button className={`size-13 rounded-md transition-colors duration-300 ${variants[state]}`} onClick={onClick} disabled={!active}>{value}</button>
     )
 }
