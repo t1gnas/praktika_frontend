@@ -1,14 +1,14 @@
-import { InfoBoard } from '../components/molecules/InfoBoard';
-import { GridMap } from '../components/organisms/GameBoard';
-import { StatBlock } from '../components/organisms/StatBlock';
-import { GameLayout } from '../components/templates/GameLayout';
+import { InfoBoard } from '../molecules/InfoBoard';
+import { GridMap } from '../organisms/GameBoard';
+import { StatBlock } from '../organisms/StatBlock';
+import { GameLayout } from '../templates/GameLayout';
 import { useReactionGame } from '../hooks/useReactionGame';
 import { SIZE, TARGET } from '../constants/gameVariables';
-import { InfoGraphic } from '../components/organisms/InfoGraphic';
-import { AttemptProgress } from '../components/molecules/AttemptProgress';
-import { Leaderboard } from '../components/organisms/Leaderboard';
-import { BaseButton } from "../components/atoms/BaseButton";
-import { GameOver } from '../components/organisms/GameOver';
+import { InfoGraphic } from '../organisms/InfoGraphic';
+import { AttemptProgress } from '../molecules/AttemptProgress';
+import { Leaderboard } from '../organisms/Leaderboard';
+import { BaseButton } from "../atoms/BaseButton";
+import { GameOver } from '../organisms/GameOver';
 
 export default function GamePage() {
     const game = useReactionGame()

@@ -1,7 +1,4 @@
-const states = {
-    default: `border-transparent hover:bg-surface`,
-    current: `bg-accent-primary-subtle border-accent-primary`,
-}
+import { states } from "./constants"
 
 export function LeaderboardRow({ name, best, date, average, state = 'default' }){
     return(

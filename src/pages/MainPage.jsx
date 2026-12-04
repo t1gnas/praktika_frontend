@@ -1,4 +1,4 @@
-import { BaseButton } from "../components/atoms/BaseButton"
+import { BaseButton } from "../atoms/BaseButton"
 import { useNavigate } from 'react-router'
 
 export default function MainPage(){

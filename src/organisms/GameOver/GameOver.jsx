@@ -1,11 +1,9 @@
 import { useState, useEffect } from "react";
-import { StatItem } from "../molecules/StatItem";
-import { BaseButton } from "../atoms/BaseButton";
-import { BaseBadge } from "../atoms/BaseBadge";
-import { BaseModal } from "../atoms/BaseModal";
-
-const kbd = 'inline-flex items-center justify-center min-w-space-32 h-space-32 px-space-8 rounded-md border border-line-strong bg-surface font-mono text-mono-xs text-text-primary'
-const card = 'flex-1 h-[118px] p-space-20 bg-surface rounded-2xl border border-line-subtle'
+import { StatItem } from "../../molecules/StatItem";
+import { BaseButton } from "../../atoms/BaseButton";
+import { BaseBadge } from "../../atoms/BaseBadge";
+import { BaseModal } from "../../atoms/BaseModal";
+import { kbd, card } from "./constants";
 
 export function GameOver({gameOver, setGameOver, average, best, worst, misses, hits, total, leaderboard, handleStart, saveResult}){
     const [name, setName] = useState('')
@@ -49,13 +47,13 @@ export function GameOver({gameOver, setGameOver, average, best, worst, misses, h
 
             <div className='flex gap-space-16'>
                 <div className={card}>
-                    <StatItem label='Geriausias' value={Math.round(best)} classLabel1='text-eyebrow uppercase text-text-muted' classLabel2='text-h2 text-accent-primary' classLabel3='text-mono-s font-mono text-text-muted' />
+                    <StatItem label='Geriausias' value={Math.round(best)} variant='modal' valueClassName='text-accent-primary' />
                 </div>
                 <div className={card}>
-                    <StatItem label='Lėčiausias' value={Math.round(worst)} classLabel1='text-eyebrow uppercase text-text-muted' classLabel2='text-h2 text-text-primary' classLabel3='text-mono-s font-mono text-text-muted' />
+                    <StatItem label='Lėčiausias' value={Math.round(worst)} variant='modal' valueClassName='text-text-primary' />
                 </div>
                 <div className={card}>
-                    <StatItem label='Klaidos' value={misses} unit='vnt.' classLabel1='text-eyebrow uppercase text-text-muted' classLabel2='text-h2 text-text-primary' classLabel3='text-mono-s font-mono text-text-muted' />
+                    <StatItem label='Klaidos' value={misses} unit='vnt.' variant='modal' valueClassName='text-text-primary' />
                 </div>
             </div>
 

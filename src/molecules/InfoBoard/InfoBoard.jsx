@@ -1,5 +1,5 @@
-import { BaseHeading } from "../atoms/BaseHeading"
-import { BaseParagraph } from "../atoms/BaseParagraph"
+import { BaseHeading } from "../../atoms/BaseHeading"
+import { BaseParagraph } from "../../atoms/BaseParagraph"
 
 export function InfoBoard({level, title, text}){
     return(

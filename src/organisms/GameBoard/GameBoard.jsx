@@ -1,4 +1,4 @@
-import { GameCell } from "../atoms/GameCell"
+import { GameCell } from "../../atoms/GameCell"
 
 export function GridMap({active, flash, board, size, handleCellClick}){
     return(

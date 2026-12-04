@@ -1,4 +1,4 @@
-import { LeaderboardRow } from "../molecules/LeaderboardRow"
+import { LeaderboardRow } from "../../molecules/LeaderboardRow"
 
 export function Leaderboard({ entries, currentId }){
     return(

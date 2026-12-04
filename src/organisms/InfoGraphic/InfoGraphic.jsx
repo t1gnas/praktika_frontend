@@ -1,6 +1,6 @@
-import { InfoBoard } from "../molecules/InfoBoard";
-import { BaseButton } from "../atoms/BaseButton";
-import { BaseBadge } from "../atoms/BaseBadge";
+import { InfoBoard } from "../../molecules/InfoBoard";
+import { BaseButton } from "../../atoms/BaseButton";
+import { BaseBadge } from "../../atoms/BaseBadge";
 
 export function InfoGraphic(){
     return(

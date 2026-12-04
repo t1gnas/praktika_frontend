@@ -1,4 +1,4 @@
-import { ProgressSegment } from "../atoms/ProgressSegment"
+import { ProgressSegment } from "../../atoms/ProgressSegment"
 
 export function AttemptProgress({ hits, total, playing }){
     const attempt = playing ? Math.min(hits + 1, total) : hits
