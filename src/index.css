@@ -228,6 +228,14 @@
   --spacing-space-96: 96px;
 }
 
+/* dydis */
+@theme{
+  --spacing-button-width-l: 148px;
+  --spacing-button-height-l: 60px;
+  --spacing-button-width-m: 119px;
+  --spacing-button-height-m: 52px;
+}
+
 /* rouding */
 @theme{
   --radius-sm: 4px;
@@ -270,19 +278,14 @@
   --blur-backdrop: 16px;
 }
 
-
-.Cell{
-  width: 50px;
-  height: 50px;
-  border: 1px solid gray;
-  background: transparent;
+/* stat itemai */
+@theme{
+  --spacing-paskutinis-w: 380px;
+  --spacing-paskutinis-h: 692px;
 }
 
-.Cell.active{
-  background: red;
-  cursor: pointer;
-}
-
-.flex{
-  gap: 16px;
-}
+@layer base{
+  body {
+    @apply bg-canvas text-text-primary min-h-screen;
+  }
+} 
