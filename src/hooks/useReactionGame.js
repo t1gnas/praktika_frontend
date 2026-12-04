@@ -24,6 +24,12 @@ export function useReactionGame(){
     const [previousHit, setPreviousHit] = useState(0)
     const [paused, setPaused] = useState(false)
     const [pausedAt, setPausedAt] = useState(0)
+    const [leaderboard, setLeaderboard] = useState(() => JSON.parse(sessionStorage.getItem('leaderboard')) ?? [])
+    const [currentId, setCurrentId] = useState(null)
+    const [leaderBoard, setLeaderBoard] = useState([])
+    const [open, setOpen] = useState(false)
+    const [gameOver, setGameOver] = useState(false)
+    const [worstHit, setWorstHit] = useState(0)
 
     function handleStart(){
         if (!playing) {
@@ -41,6 +47,10 @@ export function useReactionGame(){
             setDirection(null)
             setPaused(false)
             setPausedAt(0)
+            setGameOver(false)
+            setWorstHit(0)
+            setCurrentHit(0)
+            setMisses(0)
         } else{
             setActive(null)
         }
@@ -99,35 +109,56 @@ export function useReactionGame(){
             let previous = hitList[hitList.length-1]
             setCurrentHit(current)
             setPreviousHit(previous)
-            if (current > previous){
-                setChange(current-previous)
-                setVariant('Warning')
-                setArrow('▲')
-                setDirection('leciau')
-            } else {
-                setChange(previous-current)
-                setVariant('Success')
-                setArrow('▼')
-                setDirection('greiciau')
-            }
+            if (previous !== undefined)
+                {if (current > previous){
+                    setChange(current-previous)
+                    setVariant('Warning')
+                    setArrow('▲')
+                    setDirection('leciau')
+                } else {
+                    setChange(previous-current)
+                    setVariant('Success')
+                    setArrow('▼')
+                    setDirection('greiciau')
+            }}
             let newList = [...hitList, current]
             if (best > current) setBest(current)
+            if (worstHit < current) setWorstHit(current)
             setHitList(newList)
             setLastHit(performance.now())
             let now = performance.now()
             setAverage((now-start)/newList.length)
             if(hits + 1>=TARGET){
                 setTime(now-start)
+                setGameOver(true)
                 handleStart()
             } else{
                 setActive(randomCell())
             }
         } else {
+            setMisses(misses+1)
             showFlash({row: r, column: c, type: 'miss'})
             setStart(start - PENALTY)
             setActive(randomCell())
         }
     }
 
-    return { playing, board, active, flash, time, hits, best, average, handleStart, handleCellClick, change, variant, arrow, direction, currentHit, previousHit, hitList}
+    function saveResult(name){
+        const entry = {
+            id: Date.now(),
+            name: name.trim() || 'Žaidėjas',
+            best,
+            average,
+            date: new Date().toISOString().slice(0, 10),
+        }
+        const newBoard = [...leaderboard, entry]
+            .sort((a, b) => a.average - b.average)
+            .slice(0, 10)
+        setLeaderboard(newBoard)
+        sessionStorage.setItem('leaderboard', JSON.stringify(newBoard))
+        setCurrentId(entry.id)
+        setGameOver(false)
+    }
+
+    return { playing, board, active, flash, time, hits, best, average, worstHit, misses, handleStart, handleCellClick, change, variant, arrow, direction, currentHit, previousHit, hitList, leaderboard, currentId, gameOver, setGameOver, saveResult}
 }

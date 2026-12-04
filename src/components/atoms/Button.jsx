@@ -7,11 +7,13 @@ const variants = {
 const sizes = {
     l: 'text-button-l h-button-height-l w-button-width-l px-space-32 gap-space-12 rounded-lg',
     m: 'text-button-m h-button-height-m w-button-width-m px-space-24 gap-space-8 rounded-lg',
+    wide: 'text-button-l h-button-height-l w-full px-space-32 gap-space-12 rounded-lg',
 }
 
-export function Base_Button({ variant = 'primary', size = 'l', disabled, onClick, children, icon}){
+export function Base_Button({ variant = 'primary', size = 'l', type = 'button', disabled, onClick, children, icon, className = ''}){
     return (<button
+        type={type}
         disabled={disabled}
         onClick={onClick}
-        className={`inline-flex items-center justify-center ${variants[variant]} ${sizes[size]}`}>{icon} {children}</button>);
+        className={`inline-flex items-center justify-center ${variants[variant]} ${sizes[size]} ${className}`}>{icon} {children}</button>);
 }

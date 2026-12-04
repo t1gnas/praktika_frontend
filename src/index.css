@@ -276,6 +276,8 @@
     0 0 0 4px color-mix(in oklab, var(--color-accent-primary) 16%, transparent);
 
   --blur-backdrop: 16px;
+
+  --text-shadow-glow-lime: 0 0 24px color-mix(in oklab, var(--color-accent-primary) 45%, transparent);
 }
 
 /* stat itemai */
