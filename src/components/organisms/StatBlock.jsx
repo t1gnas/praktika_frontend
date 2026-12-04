@@ -1,6 +1,6 @@
-import { Base_Button } from "../atoms/Button"
+import { BaseButton } from "../atoms/BaseButton"
 import { StatItem } from "../molecules/StatItem"
-import { Badge } from "../atoms/Badge"
+import { BaseBadge } from "../atoms/BaseBadge"
 export function StatBlock({time, hits, bestDisplay, average, playing, handleStart, change, direction, variant, arrow, currentHit, hitList}){
     return(
         <div className="flex flex-col gap-space-20">
@@ -10,7 +10,7 @@ export function StatBlock({time, hits, bestDisplay, average, playing, handleStar
                 classLabel2 = 'text-display-score font-mono' 
                 classLabel3 = 'text-mono-m font-mono' 
                 label='PASKUTINIS' value={Math.floor(currentHit)} ms></StatItem>
-                {Number.isFinite(change) && (<Badge variant={variant}>{arrow} {Math.round(change)} ms {direction}</Badge>)}
+                {Number.isFinite(change) && (<BaseBadge variant={variant}>{arrow} {Math.round(change)} ms {direction}</BaseBadge>)}
             </div>
             <div className="flex gap-space-20">
                 <div className = 'w-[180px] h-[118px] p-space-20 bg-surface rounded-2xl border border-line-subtle'>

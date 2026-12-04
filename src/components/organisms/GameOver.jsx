@@ -1,8 +1,8 @@
 import { useState, useEffect } from "react";
 import { StatItem } from "../molecules/StatItem";
-import { Base_Button } from "../atoms/Button";
-import { Badge } from "../atoms/Badge";
-import { Modal } from "../atoms/Modal";
+import { BaseButton } from "../atoms/BaseButton";
+import { BaseBadge } from "../atoms/BaseBadge";
+import { BaseModal } from "../atoms/BaseModal";
 
 const kbd = 'inline-flex items-center justify-center min-w-space-32 h-space-32 px-space-8 rounded-md border border-line-strong bg-surface font-mono text-mono-xs text-text-primary'
 const card = 'flex-1 h-[118px] p-space-20 bg-surface rounded-2xl border border-line-subtle'
@@ -29,11 +29,11 @@ export function GameOver({gameOver, setGameOver, average, best, worst, misses, h
     }
 
     return(
-        <Modal open={gameOver} onClose={() => setGameOver(false)}>
+        <BaseModal open={gameOver} onClose={() => setGameOver(false)}>
             <div className='flex justify-between items-center'>
-                <Badge variant='Success'>
+                <BaseBadge variant='Success'>
                     <span className='font-mono text-mono-xs uppercase tracking-widest'>Žaidimas baigtas · {hits} / {total}</span>
-                </Badge>
+                </BaseBadge>
                 <button type='button' onClick={() => setGameOver(false)} className='size-space-40 flex items-center justify-center rounded-lg bg-surface border border-line-subtle text-text-primary hover:bg-hover'>
                     <svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='2.5' strokeLinecap='round'><path d='M6 6l12 12M18 6L6 18' /></svg>
                 </button>
@@ -76,12 +76,12 @@ export function GameOver({gameOver, setGameOver, average, best, worst, misses, h
                 </label>
 
                 <div className='flex gap-space-16'>
-                    <Base_Button variant='secondary' size='wide' onClick={() => handleStart()} icon={
+                    <BaseButton variant='secondary' size='wide' onClick={() => handleStart()} icon={
                         <svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='2' strokeLinecap='round' strokeLinejoin='round'><path d='M20 11a8 8 0 0 0-14.9-3M4 4v4h4M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4' /></svg>
-                    }>Žaisti dar kartą</Base_Button>
-                    <Base_Button variant='primary' size='wide' type='submit' className='shadow-glow-lime' icon={
+                    }>Žaisti dar kartą</BaseButton>
+                    <BaseButton variant='primary' size='wide' type='submit' className='shadow-glow-lime' icon={
                         <svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='2.5' strokeLinecap='round' strokeLinejoin='round'><path d='M5 12l5 5L20 7' /></svg>
-                    }>Išsaugoti rezultatą</Base_Button>
+                    }>Išsaugoti rezultatą</BaseButton>
                 </div>
             </form>
 
@@ -91,6 +91,6 @@ export function GameOver({gameOver, setGameOver, average, best, worst, misses, h
                 <kbd className={kbd}>R</kbd>
                 <span className='text-body-m text-text-muted'>žaisti dar kartą</span>
             </div>
-        </Modal>
+        </BaseModal>
     )
 }

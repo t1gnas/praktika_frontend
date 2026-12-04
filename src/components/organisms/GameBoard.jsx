@@ -1,4 +1,4 @@
-import { Cell } from '../atoms/Cell'
+import { GameCell } from "../atoms/GameCell"
 
 export function GridMap({active, flash, board, size, handleCellClick}){
     return(
@@ -10,7 +10,7 @@ export function GridMap({active, flash, board, size, handleCellClick}){
                 const isFlashing = flash && flash.row === r && flash.column === c
                 const state = isFlashing ? flash.type : isActive ? 'target' : 'idle'
                 return (
-                    <Cell key={`${r}-${c}`} state={state} onClick={()=> handleCellClick(r,c)} />
+                    <GameCell key={`${r}-${c}`} state={state} onClick={()=> handleCellClick(r,c)} />
             )}))}
         </div>
     )

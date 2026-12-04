@@ -3,14 +3,14 @@ import { GridMap } from '../components/organisms/GameBoard';
 import { StatBlock } from '../components/organisms/StatBlock';
 import { GameLayout } from '../components/templates/GameLayout';
 import { useReactionGame } from '../hooks/useReactionGame';
-import { SIZE, TARGET } from '../constants/game_variables';
+import { SIZE, TARGET } from '../constants/gameVariables';
 import { InfoGraphic } from '../components/organisms/InfoGraphic';
 import { AttemptProgress } from '../components/molecules/AttemptProgress';
 import { Leaderboard } from '../components/organisms/Leaderboard';
-import { Base_Button } from '../components/atoms/Button';
+import { BaseButton } from "../components/atoms/BaseButton";
 import { GameOver } from '../components/organisms/GameOver';
 
-export default function Game() {
+export default function GamePage() {
     const game = useReactionGame()
     const bestDisplay = game.best === Number.MAX_SAFE_INTEGER ? 0 : game.best
     return (
@@ -21,7 +21,7 @@ export default function Game() {
                 <div className='flex flex-col gap-space-20'>
                     <InfoGraphic></InfoGraphic>
                     <Leaderboard entries={game.leaderboard} currentId={game.currentId}></Leaderboard>
-                    <Base_Button variant='primary' onClick={()=> game.handleStart()}>{game.playing? 'Restartuoti':'Zaisti'}</Base_Button>
+                    <BaseButton variant='primary' onClick={()=> game.handleStart()}>{game.playing? 'Restartuoti':'Zaisti'}</BaseButton>
                 </div>
             }
             center={<GridMap active={game.active} flash={game.flash} board={game.board} size={SIZE} handleCellClick={game.handleCellClick}></GridMap>}

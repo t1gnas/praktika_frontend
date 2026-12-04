@@ -1,4 +1,4 @@
-export function Modal({open, onClose, children}){
+export function BaseModal({open, onClose, children}){
     if (!open) return null
 
     return (

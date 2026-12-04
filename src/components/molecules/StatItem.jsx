@@ -1,4 +1,4 @@
-import { Paragraph } from "../atoms/Pragraph";
+import { BaseParagraph } from "../atoms/BaseParagraph";
 
 export function StatItem({ label, value, unit = 'ms', classLabel1 = '', classLabel2 = '', classLabel3 = '' }) {
     return (

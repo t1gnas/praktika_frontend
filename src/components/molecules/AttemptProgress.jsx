@@ -1,4 +1,4 @@
-import { Segment } from "../atoms/Segment"
+import { ProgressSegment } from "../atoms/ProgressSegment"
 
 export function AttemptProgress({ hits, total, playing }){
     const attempt = playing ? Math.min(hits + 1, total) : hits
@@ -12,7 +12,7 @@ export function AttemptProgress({ hits, total, playing }){
             <div className='flex gap-space-6'>
                 {Array.from({ length: total }, (_, i) => {
                     const state = i < hits ? 'done' : (playing && i === hits) ? 'current' : 'empty'
-                    return <Segment key={i} state={state} />
+                    return <ProgressSegment key={i} state={state} />
                 })}
             </div>
         </div>

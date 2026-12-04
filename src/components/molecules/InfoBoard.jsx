@@ -1,11 +1,11 @@
-import { Heading } from "../atoms/Heading"
-import { Paragraph } from "../atoms/Pragraph"
+import { BaseHeading } from "../atoms/BaseHeading"
+import { BaseParagraph } from "../atoms/BaseParagraph"
 
 export function InfoBoard({level, title, text}){
     return(
         <>
-            <Heading level={level}>{title}</Heading>
-            <Paragraph>{text}</Paragraph>
+            <BaseHeading level={level}>{title}</BaseHeading>
+            <BaseParagraph>{text}</BaseParagraph>
         </>
     )
 }
