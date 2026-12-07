@@ -23,6 +23,7 @@ export function GameOver({gameOver, setGameOver, average, best, worst, misses, h
 
     function handleSubmit(e){
         e.preventDefault()
+        if (name.trim() === '') return
         saveResult(name)
     }
 
@@ -77,7 +78,7 @@ export function GameOver({gameOver, setGameOver, average, best, worst, misses, h
                     <BaseButton variant='secondary' size='wide' onClick={() => handleStart()} icon={
                         <svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='2' strokeLinecap='round' strokeLinejoin='round'><path d='M20 11a8 8 0 0 0-14.9-3M4 4v4h4M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4' /></svg>
                     }>Žaisti dar kartą</BaseButton>
-                    <BaseButton variant='primary' size='wide' type='submit' className='shadow-glow-lime' icon={
+                    <BaseButton variant='primary' size='wide' type='submit' disabled={name.trim()} className='shadow-glow-lime' icon={
                         <svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='2.5' strokeLinecap='round' strokeLinejoin='round'><path d='M5 12l5 5L20 7' /></svg>
                     }>Išsaugoti rezultatą</BaseButton>
                 </div>

@@ -103,7 +103,7 @@ export function useReactionGame(){
     function saveResult(name){
         const entry = {
             id: Date.now(),
-            name: name.trim() || 'Žaidėjas',
+            name: name.trim(),
             best,
             average,
             date: new Date().toISOString().slice(0, 10),
