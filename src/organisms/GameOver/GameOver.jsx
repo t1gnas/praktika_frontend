@@ -7,6 +7,7 @@ import { kbd, card } from "./constants";
 
 export function GameOver({gameOver, setGameOver, average, best, worst, misses, hits, total, leaderboard, handleStart, saveResult}){
     const [name, setName] = useState('')
+    const [error, setError] = useState(null)
 
     useEffect(() => {
         if (!gameOver) return
@@ -21,10 +22,14 @@ export function GameOver({gameOver, setGameOver, average, best, worst, misses, h
     const today = new Date().toISOString().slice(0, 10)
     const rank = leaderboard.filter((e) => e.date === today && e.average < average).length + 1
 
-    function handleSubmit(e){
+    async function handleSubmit(e){
         e.preventDefault()
         if (name.trim() === '') return
-        saveResult(name)
+        try{
+            await saveResult(name)
+        } catch (err){
+            setError(err.message)
+        }
     }
 
     return(

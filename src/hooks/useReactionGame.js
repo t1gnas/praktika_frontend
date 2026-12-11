@@ -100,15 +100,14 @@ export function useReactionGame(){
         }
     }
 
-    function saveResult(name){
-        const entry = {
-            id: Date.now(),
+    async function saveResult(name){
+        await addEntry({
             name: name.trim(),
-            best,
-            average,
-            date: new Date().toISOString().slice(0, 10),
-        }
-        addEntry(entry)
+            average: Math.round(average),
+            best: Math.round(best),
+            worst: Math.round(worstHit),
+            mistakes: misses,
+        })
         setGameOver(false)
     }
 
